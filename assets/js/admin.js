@@ -39,6 +39,7 @@ jQuery(document).ready(function($) {
                     region: $('#region').val(),
                     cdn_url: $('#cdn_url').val(),
                     path_prefix: $('#path_prefix').val(),
+                    cache_control: $('#cache_control').val(),
                     remove_local_files: $('#remove_local_files').is(':checked') ? 1 : 0
                 }
             },

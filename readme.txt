@@ -3,7 +3,7 @@ Contributors: gunjanjaswal
 Tags: offload media, cloud storage, s3, digitalocean spaces, cdn
 Requires at least: 5.3
 Tested up to: 7.2
-Stable tag: 1.4.1
+Stable tag: 1.5.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -279,6 +279,11 @@ Yes! All credentials are stored securely in your WordPress database. Data is tra
 
 == Changelog ==
 
+= 1.5.0 =
+* New: a Cache-Control setting. Files now go up with a `Cache-Control: public, max-age=31536000, immutable` header by default, so browsers and CDNs can keep your media cached for a year instead of checking back on every visit. WordPress gives each upload its own filename, so a long cache is safe for media.
+* You can change the value on the settings screen, or clear the field to send no Cache-Control header at all.
+* This only affects files uploaded or re-uploaded from now on. Files already in your bucket keep the headers they were sent with.
+
 = 1.4.1 =
 * Tested and confirmed compatible with WordPress 7.1.4.
 
@@ -381,6 +386,9 @@ Yes! All credentials are stored securely in your WordPress database. Data is tra
 * Custom path prefix support
 
 == Upgrade Notice ==
+
+= 1.5.0 =
+New uploads now carry a one-year Cache-Control header so browsers and CDNs cache your media. You can change it or turn it off in settings. Existing files are not touched.
 
 = 1.4.0 =
 Adds a Status screen showing how much of your media is offloaded, with a progress bar and counts at a glance.

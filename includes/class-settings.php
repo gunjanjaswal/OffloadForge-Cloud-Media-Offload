@@ -54,6 +54,12 @@ class g33ki_settings {
         if (isset($input['path_prefix'])) {
             $sanitized['path_prefix'] = sanitize_text_field($input['path_prefix']);
         }
+
+        if (isset($input['cache_control'])) {
+            // Printable ASCII only, single spaces (the request signature needs them collapsed).
+            $cache_control = preg_replace('/[^\x20-\x7E]/', '', sanitize_text_field($input['cache_control']));
+            $sanitized['cache_control'] = trim(preg_replace('/\s+/', ' ', $cache_control));
+        }
         
         return $sanitized;
     }

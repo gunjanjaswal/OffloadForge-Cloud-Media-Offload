@@ -106,6 +106,18 @@ $g33ki_provider = isset($g33ki_settings['provider']) ? $g33ki_settings['provider
                         <p class="description"><?php esc_html_e('Optional: Add a folder prefix to organize your cloud files', 'g33ki-cloud-storage-for-media-library'); ?></p>
                     </td>
                 </tr>
+
+                <tr class="provider-field">
+                    <th scope="row">
+                        <label for="cache_control">
+                            <span style="font-size: 1.1em;">⏱️</span> <?php esc_html_e('Cache-Control', 'g33ki-cloud-storage-for-media-library'); ?>
+                        </label>
+                    </th>
+                    <td>
+                        <input type="text" name="g33ki_settings[cache_control]" id="cache_control" value="<?php echo esc_attr(isset($g33ki_settings['cache_control']) ? $g33ki_settings['cache_control'] : G33KI_Provider_Base::DEFAULT_CACHE_CONTROL); ?>" class="regular-text" placeholder="<?php echo esc_attr(G33KI_Provider_Base::DEFAULT_CACHE_CONTROL); ?>">
+                        <p class="description"><?php esc_html_e('Sent with each file so browsers and CDNs can cache it. The default caches for a year, which suits media because WordPress gives every upload its own filename. Leave blank to send no Cache-Control header. This applies to new uploads and re-uploads only; files already in your bucket keep the headers they were uploaded with.', 'g33ki-cloud-storage-for-media-library'); ?></p>
+                    </td>
+                </tr>
                 
                 <tr class="provider-field">
                     <th scope="row">

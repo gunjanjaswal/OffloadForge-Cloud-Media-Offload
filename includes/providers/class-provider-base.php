@@ -96,6 +96,35 @@ abstract class G33KI_Provider_Base {
     }
 
     /**
+     * Default Cache-Control sent with uploads when the setting was never saved.
+     */
+    const DEFAULT_CACHE_CONTROL = 'public, max-age=31536000, immutable';
+
+    /**
+     * Headers to send with an upload: Content-Type plus Cache-Control.
+     *
+     * Cache-Control comes from the cache_control setting. If the setting has
+     * never been saved the default is used; if it was saved blank, no
+     * Cache-Control header is sent.
+     *
+     * @param string $mime MIME type of the file
+     * @return array Header name => value
+     */
+    protected function get_upload_headers($mime) {
+        $headers = array('Content-Type' => $mime);
+
+        $cache_control = isset($this->settings['cache_control'])
+            ? trim((string) $this->settings['cache_control'])
+            : self::DEFAULT_CACHE_CONTROL;
+
+        if ('' !== $cache_control) {
+            $headers['Cache-Control'] = $cache_control;
+        }
+
+        return $headers;
+    }
+
+    /**
      * Get MIME type of file
      */
     protected function get_mime_type($file_path) {

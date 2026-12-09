@@ -31,9 +31,9 @@ class G33KI_GCS_Provider extends G33KI_Provider_Base {
             $response = G33KI_S3_Signing::request(
                 'PUT',
                 $url,
-                array(
-                    'Content-Type' => $mime,
-                    'x-amz-acl'    => 'public-read',
+                array_merge(
+                    $this->get_upload_headers($mime),
+                    array('x-amz-acl' => 'public-read')
                 ),
                 $body,
                 $this->settings['access_key'],
