@@ -83,6 +83,7 @@ class G33ki_Cloud_Storage_For_Media_Library {
         add_action('admin_notices', array($this, 'deactivation_warning_notice'));
         add_action('after_plugin_row_' . G33KI_PLUGIN_BASENAME, array($this, 'plugin_row_warning'), 10, 3);
         add_action('wp_ajax_g33ki_dismiss_deactivation_warning', array($this, 'dismiss_deactivation_warning'));
+        add_filter('is_protected_meta', array($this, 'protect_offload_meta'), 10, 3);
 
         // Output buffer to catch theme-hardcoded upload URLs (header, footer, etc.)
         if (!is_admin()) {
@@ -90,6 +91,19 @@ class G33ki_Cloud_Storage_For_Media_Library {
         }
     }
     
+    /**
+     * Keep the offload bookkeeping meta out of the Custom Fields UI.
+     *
+     * These keys decide which bucket objects get read, made public, overwritten
+     * or deleted, so only the plugin itself should ever write them.
+     */
+    public function protect_offload_meta($protected, $meta_key, $meta_type = null) {
+        if ('post' === $meta_type && is_string($meta_key) && preg_match('/^(g33ki|omtc)_remote_(url|path)(_|$)/', $meta_key)) {
+            return true;
+        }
+        return $protected;
+    }
+
     /**
      * Add admin menu
      */

@@ -724,8 +724,8 @@ jQuery(document).ready(function($) {
                                 '<tr>' +
                                     '<td>' + item.id + '</td>' +
                                     '<td>' + $('<span>').text(item.title).html() + '</td>' +
-                                    '<td title="' + $('<span>').text(item.old_url).html() + '">' + $('<span>').text(truncateUrl(item.old_url)).html() + '</td>' +
-                                    '<td title="' + $('<span>').text(item.expected_url).html() + '">' + $('<span>').text(truncateUrl(item.expected_url)).html() + '</td>' +
+                                    '<td title="' + $('<span>').text(item.old_url).html().replace(/"/g, '&quot;') + '">' + $('<span>').text(truncateUrl(item.old_url)).html() + '</td>' +
+                                    '<td title="' + $('<span>').text(item.expected_url).html().replace(/"/g, '&quot;') + '">' + $('<span>').text(truncateUrl(item.expected_url)).html() + '</td>' +
                                 '</tr>'
                             );
                         });
