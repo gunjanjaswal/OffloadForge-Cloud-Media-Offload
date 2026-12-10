@@ -3,7 +3,7 @@ Contributors: gunjanjaswal
 Tags: offload media, cloud storage, s3, digitalocean spaces, cdn
 Requires at least: 5.3
 Tested up to: 7.2
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -279,6 +279,9 @@ Yes! All credentials are stored securely in your WordPress database. Data is tra
 
 == Changelog ==
 
+= 1.5.2 =
+* Security: the saved secret key is no longer printed into the settings page. Leave the field blank to keep it, or type a new one to replace it.
+
 = 1.5.1 =
 * Security: the plugin's internal cloud file records can no longer be edited through the Custom Fields box, so other users can't point them at files they don't own.
 * Fix: escaped URLs shown in the Fix URLs scan results table.
@@ -390,6 +393,9 @@ Yes! All credentials are stored securely in your WordPress database. Data is tra
 * Custom path prefix support
 
 == Upgrade Notice ==
+
+= 1.5.2 =
+Security fix release. Please update.
 
 = 1.5.1 =
 Security fix release. Please update.

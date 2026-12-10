@@ -54,7 +54,7 @@ $g33ki_provider = isset($g33ki_settings['provider']) ? $g33ki_settings['provider
                         </label>
                     </th>
                     <td>
-                        <input type="password" name="g33ki_settings[secret_key]" id="secret_key" value="<?php echo esc_attr(isset($g33ki_settings['secret_key']) ? $g33ki_settings['secret_key'] : ''); ?>" class="regular-text" placeholder="wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY">
+                        <input type="password" name="g33ki_settings[secret_key]" id="secret_key" value="" class="regular-text" autocomplete="new-password" placeholder="<?php echo esc_attr(!empty($g33ki_settings['secret_key']) ? __('Saved. Leave blank to keep the current key.', 'g33ki-cloud-storage-for-media-library') : 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY'); ?>">
                         <p class="description"><?php esc_html_e('Your cloud storage secret key. For GCS, use the HMAC secret key.', 'g33ki-cloud-storage-for-media-library'); ?></p>
                     </td>
                 </tr>

@@ -34,6 +34,10 @@ class g33ki_settings {
         if (isset($input['secret_key'])) {
             $sanitized['secret_key'] = sanitize_text_field($input['secret_key']);
         }
+        // The saved secret is never printed into the form, so a blank field keeps it.
+        if (empty($sanitized['secret_key'])) {
+            $sanitized['secret_key'] = $this->saved_secret_key();
+        }
         
         if (isset($input['bucket'])) {
             $sanitized['bucket'] = sanitize_text_field($input['bucket']);
@@ -64,6 +68,14 @@ class g33ki_settings {
         return $sanitized;
     }
     
+    /**
+     * The stored secret key, read fresh from the database.
+     */
+    private function saved_secret_key() {
+        $saved = get_option('g33ki_settings', array());
+        return is_array($saved) && isset($saved['secret_key']) ? (string) $saved['secret_key'] : '';
+    }
+
     /**
      * Get option
      */
@@ -107,6 +119,9 @@ class g33ki_settings {
         
         $provider = isset($_POST['provider']) ? sanitize_text_field(wp_unslash($_POST['provider'])) : '';
         $credentials = isset($_POST['credentials']) ? array_map('sanitize_text_field', wp_unslash($_POST['credentials'])) : array();
+        if (empty($credentials['secret_key'])) {
+            $credentials['secret_key'] = $this->saved_secret_key();
+        }
         
         // Get provider instance (allowlist-resolved; never built from raw input)
         $provider_class = G33KI_Provider_Base::class_for($provider);

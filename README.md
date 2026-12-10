@@ -5,7 +5,7 @@
   <img src="https://img.shields.io/badge/PHP-7.4%2B-777BB4?logo=php&logoColor=white" alt="PHP 7.4+">
   <img src="https://img.shields.io/badge/Tested%20up%20to-7.2-21759B?logo=wordpress&logoColor=white" alt="Tested up to 7.2">
   <img src="https://img.shields.io/badge/License-GPLv2%2B-3DA639?logo=gnu&logoColor=white" alt="License GPLv2+">
-  <img src="https://img.shields.io/badge/version-1.5.1-brightgreen" alt="Version 1.5.0">
+  <img src="https://img.shields.io/badge/version-1.5.2-brightgreen" alt="Version 1.5.0">
   <img src="https://img.shields.io/badge/build-no%20build%20step-blue" alt="No build step">
 </p>
 
@@ -116,6 +116,9 @@ If you turn on **"remove local files"**, OffloadForge deletes the local copy of 
 [**Unique Upload Filenames**](https://github.com/gunjanjaswal/Wordpress-Unique-Upload) is a tiny, free companion plugin that closes this gap. It gives every new upload a short unique suffix before the file is written, so two uploads can never land on the same path. It is zero-config and leaves existing files untouched. Recommended for any OffloadForge site running with "remove local files" enabled.
 
 ## Changelog
+
+### 1.5.2
+- Security: the saved secret key is no longer printed into the settings page. Leave the field blank to keep it, or type a new one to replace it.
 
 ### 1.5.1
 - Security: the plugin's internal cloud file records can no longer be edited through the Custom Fields box, so other users can't point them at files they don't own.
